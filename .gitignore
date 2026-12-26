@@ -1,0 +1,13 @@
+.gradle/
+build/
+*/build/
+build-logs/
+dist/
+local.properties
+*.jks
+*.keystore
+art/source/
+native/third_party/
+plugin/src/main/jniLibs/
+plugin/src/main/assets/
+__pycache__/

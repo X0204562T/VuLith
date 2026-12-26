@@ -1,0 +1,235 @@
+{
+ "psd": {
+  "file": "98550.psd",
+  "size": [
+   1536,
+   1536
+  ],
+  "layersBottomToTop": [
+   {
+    "name": "back hair",
+    "box": [
+     328,
+     139,
+     1209,
+     1202
+    ]
+   },
+   {
+    "name": "front hair",
+    "box": [
+     280,
+     4,
+     1264,
+     1116
+    ]
+   },
+   {
+    "name": "neck",
+    "box": [
+     772,
+     608,
+     835,
+     687
+    ]
+   },
+   {
+    "name": "legwear",
+    "box": [
+     648,
+     982,
+     959,
+     1402
+    ]
+   },
+   {
+    "name": "handwear-r",
+    "box": [
+     423,
+     681,
+     733,
+     1092
+    ]
+   },
+   {
+    "name": "handwear-l",
+    "box": [
+     833,
+     691,
+     1072,
+     1098
+    ]
+   },
+   {
+    "name": "topwear",
+    "box": [
+     537,
+     634,
+     1052,
+     1291
+    ]
+   },
+   {
+    "name": "face",
+    "box": [
+     584,
+     313,
+     1001,
+     652
+    ]
+   },
+   {
+    "name": "mouth",
+    "box": [
+     776,
+     600,
+     803,
+     605
+    ]
+   },
+   {
+    "name": "eyewhite-r",
+    "box": [
+     619,
+     475,
+     741,
+     567
+    ]
+   },
+   {
+    "name": "eyewhite-l",
+    "box": [
+     842,
+     470,
+     967,
+     563
+    ]
+   },
+   {
+    "name": "irides-r",
+    "box": [
+     656,
+     481,
+     736,
+     565
+    ]
+   },
+   {
+    "name": "irides-l",
+    "box": [
+     852,
+     473,
+     934,
+     564
+    ]
+   },
+   {
+    "name": "eyebrow-r",
+    "box": [
+     630,
+     407,
+     729,
+     435
+    ]
+   },
+   {
+    "name": "eyebrow-l",
+    "box": [
+     843,
+     405,
+     954,
+     431
+    ]
+   },
+   {
+    "name": "eyelash-l",
+    "box": [
+     832,
+     456,
+     995,
+     547
+    ]
+   },
+   {
+    "name": "eyelash-r",
+    "box": [
+     594,
+     462,
+     746,
+     552
+    ]
+   },
+   {
+    "name": "headwear",
+    "box": [
+     901,
+     285,
+     1024,
+     414
+    ]
+   }
+  ]
+ },
+ "sheets": {
+  "98529.jpg": [
+   2352,
+   1568
+  ],
+  "98530.jpg": [
+   1982,
+   1876
+  ]
+ },
+ "generated": {
+  "fx_brokenheart.png": [
+   150,
+   133
+  ],
+  "fx_exclaim.png": [
+   95,
+   185
+  ],
+  "fx_heart.png": [
+   87,
+   124
+  ],
+  "fx_question.png": [
+   147,
+   190
+  ],
+  "fx_sparkle.png": [
+   138,
+   162
+  ],
+  "fx_squiggle.png": [
+   141,
+   170
+  ],
+  "ic_foreground.png": [
+   432,
+   432
+  ],
+  "mascot_avatar.png": [
+   256,
+   256
+  ],
+  "mascot_base.png": [
+   631,
+   900
+  ],
+  "mascot_eyes_blink.png": [
+   631,
+   900
+  ],
+  "mascot_eyes_happy.png": [
+   631,
+   900
+  ],
+  "mascot_eyes_open.png": [
+   631,
+   900
+  ]
+ },
+ "restoreBangs": true,
+ "relightEyes": true
+}

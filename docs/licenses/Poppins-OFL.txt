@@ -1,0 +1,3 @@
+Poppins: Copyright The Poppins Project Authors (https://github.com/itfoundry/Poppins).
+Licensed under the SIL Open Font License 1.1; the licence text is in Inter-OFL.txt.
+Both fonts are bundled as Latin subsets.

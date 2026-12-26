@@ -1,0 +1,6 @@
+id=vulith
+name=VULITH
+version=v0.1.0
+versionCode=1
+author=VULITH
+description=Gives Zalith Launcher 2 a PanVK Vulkan driver. Leaves system graphics libraries and other apps alone.

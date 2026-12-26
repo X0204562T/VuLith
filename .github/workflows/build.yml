@@ -1,0 +1,94 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write # only the tag release step writes
+
+defaults:
+  run:
+    shell: bash # -eo pipefail, so piping into tee cannot hide a failure
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    env:
+      NDK_VERSION: 27.2.12479018
+      CMAKE_VERSION: 3.22.1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+
+      - name: Host tests
+        run: |
+          mkdir -p build-logs
+          bash tests/run_host_tests.sh 2>&1 | tee build-logs/host-tests.log
+
+      - name: Android SDK, NDK and CMake
+        run: |
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$sdkmanager" --licenses > /dev/null || true
+          "$sdkmanager" "platforms;android-35" "build-tools;35.0.0" "ndk;$NDK_VERSION" "cmake;$CMAKE_VERSION"
+
+      - name: Fetch pinned dependencies
+        run: bash scripts/fetch_deps.sh 2>&1 | tee build-logs/fetch.log
+
+      - name: Signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.VULITH_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/vulith.jks"
+            echo "VULITH_KEYSTORE=$RUNNER_TEMP/vulith.jks" >> "$GITHUB_ENV"
+          else
+            echo "::warning::No signing secret: APKs get a throwaway debug key and cannot update an installed copy."
+          fi
+
+      - name: Native module
+        run: |
+          tools="$ANDROID_HOME/cmake/$CMAKE_VERSION/bin"
+          "$tools/cmake" -S native -B build/native -G Ninja -DCMAKE_MAKE_PROGRAM="$tools/ninja" \
+            -DCMAKE_TOOLCHAIN_FILE="$ANDROID_HOME/ndk/$NDK_VERSION/build/cmake/android.toolchain.cmake" \
+            -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-31 -DANDROID_STL=c++_static \
+            -DCMAKE_BUILD_TYPE=Release 2>&1 | tee build-logs/native.log
+          "$tools/cmake" --build build/native 2>&1 | tee -a build-logs/native.log
+
+      - name: APKs and unit tests
+        env:
+          VULITH_KEYSTORE_PASSWORD: ${{ secrets.VULITH_KEYSTORE_PASSWORD }}
+          VULITH_KEY_ALIAS: ${{ secrets.VULITH_KEY_ALIAS }}
+          VULITH_KEY_PASSWORD: ${{ secrets.VULITH_KEY_PASSWORD }}
+        run: |
+          gradle --no-daemon :app:testDebugUnitTest :app:assembleRelease :plugin:assembleRelease 2>&1 | tee build-logs/gradle.log
+
+      - name: Package, validate and checksum
+        run: bash scripts/package.sh 2>&1 | tee build-logs/package.log
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VULITH
+          path: dist/
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: build-logs
+          path: build-logs/
+
+      - name: Release for a version tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --title "VULITH $GITHUB_REF_NAME" --notes-file docs/CHANGELOG.md
